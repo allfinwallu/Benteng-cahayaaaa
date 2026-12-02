@@ -1,0 +1,1 @@
+{"speed":{"label":"Laju awan","value":44,"min":20,"max":95,"step":1},"range":{"label":"Jangkauan menara","value":165,"min":95,"max":220,"step":5},"reward":{"label":"Nur per awan","value":9,"min":4,"max":20,"step":1},"interval":{"label":"Jeda kemunculan","value":1.6,"min":0.6,"max":3,"step":0.1},"damage":{"label":"Daya cahaya","value":12,"min":6,"max":30,"step":1}}

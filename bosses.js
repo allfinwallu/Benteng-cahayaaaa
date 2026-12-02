@@ -1,0 +1,10 @@
+const roster=[
+ ['ifrit','Ifrit','Jin kuat dalam kisah Nabi Sulaiman menawarkan diri membawa singgasana.','QS An-Naml 27:39','https://quran.com/27/39','Tubuh bara dengan mahkota api.','Fondasi serangan: gunakan Al-Hadi pada tikungan.','#c6532e','#ffad36'],
+ ['dasim','Dasim','Dalam cerita permainan ini, Dasim melambangkan pertengkaran. Peran khusus ini tidak kami nisbatkan kepada hadis sahih.','','','Sosok berjubah gelap dengan topeng retak.','Perlambat geraknya dengan As-Salam.','#453551','#ae7695'],
+ ['khinzab','Khinzab','Dalam riwayat Utsman bin Abi al-Ash, Khinzab mengganggu salat dan bacaan. Nabi mengajarkan memohon perlindungan Allah.','Sahih Muslim 2203a','https://sunnah.com/muslim:2203a','Raksasa berbahu lebar dengan tinju batu.','Gabungkan menara pelambat dan berkas cepat.','#36575b','#9ab8a2'],
+ ['abyadh','Iblis Abyadh','Abyadh adalah tokoh dalam cerita Benteng Cahaya. Di sini ia melambangkan bujukan yang terlihat menarik.','','','Penggoda bertanduk gading dengan sayap ungu.','Jawab kuis untuk meningkatkan laju serangan.','#654170','#dbb2de'],
+ ['khannas','Al-Khannas','Surah An-Nas mengajarkan memohon perlindungan dari pembisik yang bersembunyi, dari golongan jin dan manusia.','QS An-Nas 114:4–6','https://quran.com/114/4','Bayang berjubah dengan lingkaran asap.','Siapkan menara sebelum gelombang terakhir.','#314558','#94c2c9'],
+ ['qarin','Qarin','Dalam ayat ini, qarin berarti pendamping. Ayat tersebut mengisahkan setan yang menyertai orang yang berpaling dari peringatan Allah.','QS Az-Zukhruf 43:36','https://quran.com/43/36','Siluet berlapis dengan bayangan pendamping.','Gunakan Perisai Wahyu saat muatannya penuh.','#395a50','#99d5a8'],
+ ['iblis','Iblis','Iblis berasal dari golongan jin dan mendurhakai perintah Allah untuk sujud kepada Adam.','QS Al-Kahfi 18:50','https://quran.com/18/50','Panglima bersayap lebar dengan zirah emas gelap.','Perkuat menara sebelum panglima mencapai gerbang.','#593345','#dda359']
+].map(([id,name,note,source,url,look,tip,body,trim])=>({id,name,note,source,url,look,tip,body,trim}));
+export function bossFor(rank){return rank===37?roster[6]:roster[(rank-1)%6]}

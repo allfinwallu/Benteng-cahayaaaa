@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.bentengcahaya.twa",
+      "sha256_cert_fingerprints": ["57:24:3B:26:54:80:63:D8:41:FE:9F:0D:94:86:01:7D:9C:B4:FD:F1:FB:AA:01:50:86:98:14:A3:E3:23:E2:57"]
+    }
+  }
+]
