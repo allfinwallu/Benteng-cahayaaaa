@@ -264,3 +264,59 @@ main>header .brand .b2{margin-top:0}
 #infoBtn{top:8px;right:10px}
 .mapHead .brand .b1{letter-spacing:.34em;text-indent:.34em}
 #infoBtn{top:auto;bottom:8px;right:10px}
+
+/* ===== Penyesuaian untuk struktur game versi baru (menimpa style.css baru) ===== */
+#title{background:#245247}
+#title:after{display:none}
+#title .menuFrame{width:min(880px,100%);border:4px solid var(--gold-500);border-radius:30px;padding:clamp(12px,2cqh,22px);
+  background:linear-gradient(180deg,#fff9e6,#f6e8c0);color:var(--ink);
+  box-shadow:0 0 0 4px var(--em-900),0 0 0 7px var(--gold-400),0 10px 0 7px #072b25,0 28px 60px #031a1688}
+#title .mapHead{display:flex;justify-content:space-between;align-items:center;text-align:center;overflow:visible;isolation:auto;
+  gap:clamp(8px,2cqw,24px);padding:clamp(10px,2cqh,22px) clamp(12px,2cqw,26px);border:3px solid var(--gold-500);border-radius:22px;
+  background:var(--cream) var(--star-dark)}
+#title .mapHead::after{display:none}
+#title .reliqMark{width:clamp(150px,24cqw,290px);max-width:none;margin:0}
+#title .mapHead #logo{flex:1 1 0;min-width:0;max-width:none;padding:0;font-size:clamp(30px,4.6cqw,58px);line-height:1}
+#title .mapHead #infoBtn{position:absolute;top:auto;bottom:8px;right:10px;left:auto;z-index:3;padding:4px 12px;font-size:12px;font-weight:800;
+  background:var(--gold-400);color:var(--em-900);border:3px solid var(--em-900);border-radius:20px;box-shadow:0 3px 0 var(--em-900)}
+#title .menuFrame #pick{color:var(--em-800)}
+#title .mapLabel{color:var(--em-800)}
+#title .menuFrame #pick:before,#title .menuFrame #pick:after{display:inline}
+#title #mapPages,#title #pageRange{color:var(--em-800);font-weight:800}
+#title .orientationPicker{color:var(--em-800)}
+#title .mapTile .levelCard{min-height:84px}
+@container display (orientation:portrait){
+  #title .mapHead{flex-direction:column;gap:6px;padding:12px 10px}
+  #title .reliqMark{width:min(62%,240px);max-width:62%}
+  #title .mapHead #logo{font-size:clamp(34px,11cqw,56px)}
+  #title .mapHead #infoBtn{bottom:auto;top:8px;font-size:11px;padding:3px 9px}
+}
+@container display (max-width:600px){
+  #title .menuFrame{border-radius:24px;padding:10px}
+  #title .mapHead{padding:12px 10px}
+  #title .mapTile .levelCard{min-height:72px}
+}
+@container display (orientation:landscape) and (max-height:500px){
+  #title .mapHead{flex-direction:row;padding:4px 12px}
+  #title .reliqMark{width:130px}
+  #title .mapHead #logo{font-size:30px}
+}
+
+/* ---- Dalam game: kontrol kamera & teks ayat dibuat ringkas ---- */
+.orbitControl{gap:2px;padding:1px 4px;border:2px solid var(--gold-500);background:#fff8e3e6;border-radius:14px;box-shadow:0 2px 0 var(--em-900);font-weight:800}
+.orbitControl button{font-family:var(--round);font-weight:800}
+@container display (orientation:portrait){
+  .orbitControl{flex-wrap:nowrap;bottom:3px;right:3px;max-width:calc(100% - 6px);font-size:10px}
+  .orbitControl label{display:none}
+  .orbitControl button{font-size:12px;min-width:22px;min-height:24px;padding:0 5px}
+  .orbitControl #pov,.orbitControl #freeCam,.orbitControl #trackMob{font-size:10.5px}
+  .orbitControl input{width:clamp(44px,15cqw,70px);height:22px}
+  #translation{font-size:11px;line-height:1.25}
+  #aboutSurah{font-size:10px;padding:1px 7px;line-height:1.2}
+}
+@container display (orientation:landscape) and (max-height:500px){
+  .orbitControl{font-size:10px;bottom:3px;right:3px}
+  .orbitControl button{font-size:12px;min-width:22px;min-height:22px;padding:0 5px}
+  .orbitControl #pov,.orbitControl #freeCam,.orbitControl #trackMob{font-size:10.5px}
+  .orbitControl input{height:20px;width:60px}
+}

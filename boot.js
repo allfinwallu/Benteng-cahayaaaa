@@ -2,8 +2,6 @@ const splash=document.querySelector('#splash');
 const logo=document.querySelector('#splashLogo');
 const menu=document.querySelector('#title');
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-// Cutscene dimuat terpisah: bila modulnya bermasalah, game tetap jalan tanpa cutscene.
-const cut=await import('./cutscene.js').then(m=>(m.preloadCutscene(),m)).catch(()=>null);
 const started=performance.now();
 const dust=document.querySelector('#splashDust');
 for(let i=0;i<46;i++){
@@ -15,32 +13,32 @@ for(let i=0;i<46;i++){
   particle.style.animationDuration=(2.6+i%4*.38)+'s';
   dust.append(particle);
 }
-let timeout;
-try {
-  await Promise.race([
-    Promise.all([logo.decode(),import('./game.js')]),
-    new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Waktu muat habis')),20000)})
-  ]);
-  clearTimeout(timeout);
-  await wait(Math.max(0,3300-(performance.now()-started)));
-  // Cutscene pembuka: muncul memudar di atas layar muat, lalu memudar lagi ke menu pilih surat.
-  // Bila cutscene bermasalah, alur lama (layar muat -> menu) tetap berjalan.
-  let cutscene=false;
-  if(cut){
-    try{await cut.playCutscene({onCovered:()=>splash.remove()});cutscene=true}catch{}
-  }
-  if(!cutscene){
-    splash.classList.add('leaving');
-    await wait(matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
-  }
-  splash.remove();
-  menu.inert=false;
-  document.querySelector('#map').dataset.gameReady='true';
-  window.mableTuningReady?.();
-  if(cutscene)await cut.hideCutscene();
-} catch {
-  clearTimeout(timeout);
-  document.querySelector('#splashActivity').hidden=true;
-  document.querySelector('#splashError').hidden=false;
-  document.querySelector('#retrySplash').onclick=()=>location.reload();
+const notice=document.querySelector('#splashError');
+const reason=document.querySelector('#loadReason');
+function report(message){
+ reason.textContent=message;
+ document.querySelector('#splashActivity').hidden=true;
+ notice.hidden=false;
 }
+document.querySelector('#retrySplash').onclick=()=>location.reload();
+function fallbackLogo(){
+ logo.hidden=true;document.querySelector('#splashWordmark').hidden=false;
+}
+logo.addEventListener('error',fallbackLogo,{once:true});
+if(logo.complete&&!logo.naturalWidth)fallbackLogo();
+async function start(){
+ const timer=setTimeout(()=>report('Pemuatan masih berlangsung. Tunggu sebentar atau coba lagi.'),20000);
+ try{
+  await import('./game.js');
+  clearTimeout(timer);
+  await wait(Math.max(0,3300-(performance.now()-started)));
+  splash.classList.add('leaving');
+  await wait(matchMedia('(prefers-reduced-motion: reduce)').matches?0:550);
+  splash.remove();menu.inert=false;document.querySelector('#map').dataset.gameReady='true';
+  window.mableTuningReady?.();
+ }catch(error){
+  clearTimeout(timer);console.error('Gagal membuka Benteng Cahaya',error);
+  report('Berkas permainan belum bisa dibuka. Periksa koneksi lalu coba lagi.');
+ }
+}
+start();

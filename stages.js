@@ -1,3 +1,4 @@
+import {makna} from './makna.js';
 const names = ['An-Nas','Al-Falaq','Al-Ikhlas','Al-Lahab','An-Nasr','Al-Kafirun','Al-Kautsar','Al-Ma’un','Quraisy','Al-Fil','Al-Humazah','Al-Asr','At-Takasur','Al-Qari’ah','Al-‘Adiyat','Az-Zalzalah','Al-Bayyinah','Al-Qadr','Al-‘Alaq','At-Tin','Asy-Syarh','Ad-Duha','Al-Lail','Asy-Syams','Al-Balad','Al-Fajr','Al-Gasyiyah','Al-A’la','At-Tariq','Al-Buruj','Al-Insyiqaq','Al-Mutaffifin','Al-Infitar','At-Takwir','‘Abasa','An-Nazi’at','An-Naba'];
 const starts = [6231, 6226, 6222, 6217, 6214, 6208, 6205, 6198, 6194, 6189, 6180, 6177, 6169, 6158, 6147, 6139, 6131, 6126, 6107, 6099, 6091, 6080, 6059, 6044, 6024, 5994, 5968, 5949, 5932, 5910, 5885, 5849, 5830, 5801, 5759, 5713, 5673];
 export const stages = names.map((name,i)=>({name,number:114-i,rank:i+1,startGlobalAyah:starts[i]}));
@@ -22,9 +23,9 @@ function words(text){return text.trim().split(/\s+/u).filter(w=>/\p{Letter}/u.te
 function plain(word){return word.normalize('NFD').replace(/\p{Mark}|ـ/gu,'').replace(/ٱ/g,'ا')}
 export function makeStage(item,data){
   if(data?.number!==item.number||!Array.isArray(data.ayahs)||data.numberOfAyahs!==data.ayahs.length||!data.ayahs.length)throw Error('Surat belum lengkap');
-  const verses=data.ayahs.map(a=>{
+  const verses=data.ayahs.map((a,i)=>{
     if(typeof a.text!=='string'||!words(a.text).length||!Number.isInteger(a.number))throw Error('Ayat belum lengkap');
-    return {id:a.number,text:a.text,words:words(a.text)};
+    return {id:a.number,text:a.text,translation:makna[item.number].translations[i],words:words(a.text)};
   });
   verses.forEach((v,i)=>{
     const list=v.words,missing=list.length>=8?1+Math.floor(Math.random()*(list.length-2)):list.length-1;
@@ -33,7 +34,7 @@ export function makeStage(item,data){
     if(!candidates.length)throw Error('Pilihan kuis belum lengkap');
     v.wrong=candidates[Math.floor(Math.random()*candidates.length)];
   });
-  return {...item,verses};
+  return {...item,summary:makna[item.number].summary,verses};
 }
 export async function loadStage(item){
   const sources=[['https://api.alquran.cloud/v1/surah/'+item.number+'/ar.alafasy',true],['./assets/surah/'+item.number+'.json',false]];

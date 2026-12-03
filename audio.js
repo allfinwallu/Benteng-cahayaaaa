@@ -11,16 +11,14 @@ const media = {
   "zap": "assets/media/e50f833a3ec9f9ebdb18d8dd9c9ebeed4b88c28aaf9a49599e2ef807e5ea33e2/zap.m2a"
 };
 const music=new Audio(assetUrl(media.courtyard));music.loop=true;music.volume=.21;
-let context,buffers={},muted=false,started=false,paused=false,held=false,lastZap=0;
+let context,buffers={},muted=false,started=false,paused=false,lastZap=0;
 try{muted=localStorage.getItem('benteng-mute')==='1'}catch{}
-export function sync(){music.muted=muted;if(started&&!paused&&!muted&&!held)music.play().catch(()=>{});else music.pause();const btn=document.querySelector('#mute');btn.textContent=muted?'🔇':'♫';btn.setAttribute('aria-pressed',String(muted));btn.title=btn.ariaLabel=muted?'Aktifkan suara':'Bisukan suara'}
+export function sync(){music.muted=muted;if(started&&!paused&&!muted)music.play().catch(()=>{});else music.pause();const btn=document.querySelector('#mute');btn.textContent=muted?'🔇':'♫';btn.setAttribute('aria-pressed',String(muted));btn.title=btn.ariaLabel=muted?'Aktifkan suara':'Bisukan suara'}
 let chimeReady;
 const loaded={};
 export function prime(){if(!context){try{context=new (window.AudioContext || window.webkitAudioContext)();for(const id of ['zap','chime','seruan_fajar','panji_menang','narasi_awal','narasi_menang']){const ready=fetch(assetUrl(media[id]),{signal:AbortSignal.timeout(9000)}).then(r=>r.arrayBuffer()).then(b=>context.decodeAudioData(b)).then(b=>buffers[id]=b).catch(()=>{});loaded[id]=ready;if(id==='chime')chimeReady=ready}}catch{}}context?.resume().catch(()=>{})}
-export const isMuted=()=>muted;
-// Tahan musik latar selama cutscene diputar (agar tidak tumpang tindih dengan suara video).
-export function holdMusic(on){held=!!on;sync()}
 export function unlock(){started=true;prime();sync()}
+export const isMuted=()=>muted;
 export function mute(){muted=!muted;if(muted)stopVerse();try{localStorage.setItem('benteng-mute',muted?'1':'0')}catch{}sync()}
 export function silence(v){
   paused=v;
@@ -43,7 +41,7 @@ let request = 0;
 let cueNodes=[];
 let openingAyah=null;
 let resumeAyah=null;
-export async function playLevelCue(win,firstAyah=null){
+export async function playLevelCue(win,firstAyah=null,onComplete=null){
   stopVerse();
   if(muted || paused)return;
   openingAyah=firstAyah;
@@ -55,6 +53,7 @@ export async function playLevelCue(win,firstAyah=null){
     if(current!==request || cueNodes.length)return;
     music.volume=.21;
     if(firstAyah!==null)recite(firstAyah);
+    onComplete?.();
   };
   if(context?.state==='running'){
     music.volume=.035;
@@ -72,8 +71,6 @@ export async function playLevelCue(win,firstAyah=null){
   }
   finished();
 }
-
-export function duckMusic(on){music.volume=on?.035:.21}
 
 export function stopVerse() {
   openingAyah=null;
@@ -103,7 +100,7 @@ export function unlockVoice(globalAyah) {
   }).catch(() => {});
 }
 
-export function recite(globalAyah, alternate = false) {
+export function recite(globalAyah, alternate = false, onEnd=null, onFail=null) {
   stopVerse();
   if (muted || paused) return;
   const current = request;
@@ -115,11 +112,12 @@ export function recite(globalAyah, alternate = false) {
   const fail = async (error) => {
     if (request !== current) return;
     if (!alternate && error?.name !== 'NotAllowedError' && navigator.onLine) {
-      recite(globalAyah, true);
+      recite(globalAyah, true,onEnd,onFail);
       return;
     }
     stopVerse();
     const fallback = request;
+    onFail?.();
     status.textContent = 'Audio Offline / Mode Lonceng';
     status.title = 'Ketuk Dengar Ayat untuk mencoba lagi.';
     replay.title = 'Ketuk untuk memutar tilawah';
@@ -131,7 +129,7 @@ export function recite(globalAyah, alternate = false) {
   };
   quranAudio.onwaiting = quranAudio.onpause = () => { replay.dataset.playing = 'false'; };
   quranAudio.onerror = fail;
-  quranAudio.onended = () => { if (request === current) stopVerse(); };
+  quranAudio.onended = () => { if (request === current){stopVerse();onEnd?.()} };
   music.volume = .035;
   startTimer = setTimeout(fail, 8000);
   quranAudio.play().then(() => {

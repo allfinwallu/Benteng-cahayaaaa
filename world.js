@@ -30,7 +30,7 @@ function palm(c,x,y,s){sprite(c,x,y,s,()=>{oval(c,8,1,28,6,'#52815655');line(c,'
 function palace(c,x,y,s){sprite(c,x,y,s,()=>{oval(c,0,2,85,13,'#668d5c55');for(const a of [-61,61]){rect(c,a-10,-97,20,97,'#eddbad');rect(c,a-9,-98,9,95,'#fff5d1');rect(c,a-14,-98,28,6,'#c9924a');dome(c,a,-99,14,'#559c8c');rect(c,a-1,-125,2,12,'#c58831');arch(c,a,-69,7,15,'#749187')}rect(c,-48,-70,96,72,'#dfc69a');rect(c,-44,-68,84,68,'#fff2cb');dome(c,0,-70,45,'#eab454');dome(c,-4,-73,31,'#ffcf70');line(c,'#bc8b47',2,[[0,-120],[0,-136]]);oval(c,0,-135,4,4,'#ffda69');arch(c,0,1,55,64,'#d4a654');arch(c,0,1,43,56,'#428070');arch(c,0,1,33,48,'#275850');for(let i=-3;i<=3;i++)rect(c,i*13-3,-73,7,7,'#ffedc6')})}
 let seed=91;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 // Each five-surat chapter has a palette and a characteristic garden feature.
-const gardens=[
+export const gardens=[
   ['Taman Istana','#a9dfd8','#f5eac1','#b3d78d','#8ebd74'],
   ['Oasis Teratai','#80cdd2','#ecf4cb','#a2d9ac','#6dbca4'],
   ['Kebun Delima','#ffd29a','#f8ebba','#c5d183','#96ac62'],

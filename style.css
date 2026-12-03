@@ -113,82 +113,52 @@ html[data-layout=portrait] .levelText{min-width:0;overflow-wrap:anywhere}
 @keyframes reliqLight{from{opacity:.87}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.reliqMark:before{animation:none}}
 #bossPortrait{display:block;margin:auto;width:110px;height:70px}.bossFacts{border-collapse:collapse;font-size:14px;text-align:left}.bossFacts th,.bossFacts td{padding:7px;border-bottom:1px solid #d5c69a;vertical-align:top}.bossFacts th{color:#587045}.bossFacts a{color:#31644e}.bossCaption{font-size:12px;margin:8px}.bossFacts td{font-weight:500}
-
-/* PWA: cegah tarik-untuk-muat-ulang & pantulan layar saat bermain sebagai aplikasi */
-html,body{overscroll-behavior:none}
-
-/* Unduh Semua Surat */
-#downloadAll{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:2px 0 6px;padding:9px 10px;overflow:hidden;border:1px solid #cead65;border-radius:12px;background:#1e594a;color:#fff4cd;font:700 13px system-ui;isolation:isolate}
-#downloadAll[data-state=done]{background:#3b6b42}
-#downloadAllBar{position:absolute;inset:auto 0 0 0;height:3px;background:#0d453d55;z-index:-1}
-#downloadAllBar i{display:block;height:100%;width:0;background:#ffd96b;transition:width .25s}
-#downloadDialog{text-align:left}#downloadDialog h2{font-size:22px;margin:0 0 6px}#downloadIntro{margin:0 0 10px;line-height:1.45;font-weight:normal;font-size:14px}
-#downloadSummary{padding:10px;border-radius:10px;background:#f4f0d9}#downloadSummary strong{display:block;font-size:15px}#downloadDetail{display:block;min-height:1.3em;font-size:13px;font-weight:normal}
-#downloadMeter{height:8px;margin-top:6px;border-radius:5px;background:#d9d2b0;overflow:hidden}#downloadMeter i{display:block;height:100%;width:0;background:#1e594a;transition:width .25s}
-#downloadList{list-style:none;margin:10px 0;padding:0;max-height:34vh;max-height:calc(var(--screen-h,100vh) * .34);overflow:auto;overscroll-behavior:contain;border:1px solid #dcd3ad;border-radius:10px}
-#downloadList li{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;font-size:13px;border-bottom:1px solid #eee6c4}#downloadList li:last-child{border:0}
-#downloadList li span:last-child{font-weight:normal;color:#6a6a52;white-space:nowrap}
-#downloadList li[data-status=saved] span:last-child{color:#2c6b3c;font-weight:700}#downloadList li[data-status=saving] span:last-child{color:#8a6a10;font-weight:700}#downloadList li[data-status=error] span:last-child{color:#a3402c}
-.downloadActions{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.downloadActions form{margin:0}
-.downloadActions button{padding:9px 14px;border:1px solid #bc9e60;border-radius:10px;background:#fff5db;color:#204b40;font:700 14px system-ui}
-#downloadStart{background:#1e594a;color:#fff4cd}#downloadStart:disabled{opacity:.6}
-#downloadAll[hidden],.downloadActions [hidden]{display:none}
-@container display (max-height:470px){#downloadAll{padding:5px 8px;margin:0 0 4px}}
-@media (max-height:500px){#downloadDialog{padding:10px 14px}#downloadDialog h2{font-size:18px}#downloadIntro{display:none}#downloadList{max-height:calc(var(--screen-h,100vh) * .3);margin:8px 0}.downloadActions button{padding:7px 12px}}
-
-/* ===== Pembaca surat penuh + murrotal ===== */
-#readerDialog,#creditsDialog{width:var(--screen-w,100vw);height:var(--screen-h,100vh);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:0;overflow:hidden;background:#143d37;color:#fff4cc;text-align:center;box-shadow:none}
-#readerDialog[open]{display:flex;flex-direction:column}
-#readerHead{flex:none;padding:10px 16px;background:linear-gradient(#1a5246,#143d37);border-bottom:3px solid #cfa956}
-#readerHead small{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#d9c98f}
-#readerTitle{margin:2px 0 0;font:700 clamp(22px,4cqw,34px) Georgia,serif;color:#ffe294}
-#readerMeta{font-size:12px;color:#e8dcae}
-#readerBody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#faf4de;color:#204c41;padding:12px clamp(12px,4cqw,48px)}
-#readerBismillah{margin:6px 0 14px;font:normal clamp(24px,4.6cqw,38px)/1.8 Naskh,serif;color:#8a6a22;text-align:center}
-#readerList{list-style:none;margin:0 auto;padding:0;max-width:780px}
-#readerList li{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;padding:10px 14px;margin:7px 0;border:1px solid #d8c994;border-radius:12px;background:#fffbec;cursor:pointer;text-align:right;transition:background .2s,border-color .2s}
-#readerList li.now{background:#e3efc4;border-color:#35765c;box-shadow:0 0 0 2px #35765c55}
-#readerList li:focus-visible{outline:3px solid #ed9d22}
-.ayahNo{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #cfa956;color:#86621e;font:700 13px system-ui;background:#fff6d6}
-.ayahText{flex:1;margin:0;font:normal clamp(26px,5cqw,40px)/1.9 Naskh,serif;color:#1f4d41}
-#readerFoot{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 14px 10px;background:#143d37;border-top:3px solid #cfa956}
-#readerProgress{width:100%;max-width:780px;height:6px;border-radius:4px;background:#ffffff26;overflow:hidden}
-#readerProgress i{display:block;height:100%;width:0;background:#f3cb72;transition:width .25s linear}
-#readerStatus{margin:0;min-height:1.2em;font-size:12px;color:#e8dcae}
-.readerActions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-#readerDialog .rdBtn{margin:0;padding:10px 20px;border-radius:30px;border:1px solid #e2bc6c;background:#245d4d;color:#ffedb5;font-weight:800;box-shadow:0 3px 0 #0f3a30}
-#readerDialog .rdBtn.primary{background:#f3cb72;color:#143d37}
-#readerDialog .rdBtn.primary[data-playing=true]{background:#fff1a1}
-/* ===== Post credit ===== */
-#creditsDialog{background:radial-gradient(ellipse at 50% 28%,#1f6f5c,#0d3a33 55%,#08241f);font-family:Georgia,serif}
-#creditsRoll{position:absolute;left:0;right:0;top:0;padding:0 8%;will-change:transform}
-.crBlock{margin:0 0 clamp(70px,18cqh,150px)}
-.crBlock:last-child{margin-bottom:0}
-#creditsLogo{width:min(70%,440px);height:auto}
-#creditsReliq{width:min(60%,320px);height:auto;margin:14px 0 6px;background:#fff7e0;border-radius:14px;padding:8px 14px}
-.crSmall{margin:0;font:600 clamp(13px,2.4cqw,19px) system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#cdbf8b}
-.crName{margin:10px 0 0;font:700 clamp(30px,6.4cqw,58px)/1.1 Georgia,serif;color:#ffe294;text-shadow:0 0 22px #f3cb7266}
-.crOrg{margin:6px 0 0;font:700 clamp(20px,3.8cqw,34px)/1.25 Georgia,serif;color:#fff4cc}
-.crThanks{margin:0;font:600 clamp(17px,3cqw,26px)/1.6 Georgia,serif;color:#fff4cc}
-.crSpirit{margin:12px 0 0;font:700 clamp(24px,4.4cqw,40px) Georgia,serif;color:#f6cf78}
-#creditsSkip,#creditsDone{position:absolute;z-index:2;margin:0;padding:9px 18px;border-radius:30px;border:1px solid #e2bc6c;background:#245d4dcc;color:#ffedb5;font:800 14px system-ui,sans-serif}
-#creditsSkip{top:10px;right:12px}
-#creditsDone{bottom:clamp(10px,3cqh,28px);left:50%;transform:translateX(-50%);background:#f3cb72;color:#143d37}
-#creditsDone[hidden],#creditsSkip[hidden]{display:none}
-
-/* ===== Cutscene Gerbang Cahaya ===== */
-#cutscene{position:fixed;inset:0;z-index:110;overflow:hidden;background:#05070b;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease-in-out,visibility 0s linear .65s}
-#cutscene.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease-in-out,visibility 0s}
-#cutscene.leaving{visibility:visible;pointer-events:none;transition:opacity .65s ease-in-out,visibility 0s}
-#cutBackdrop{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(26px) brightness(.5) saturate(1.15);pointer-events:none}
-#cutVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;pointer-events:none}
-@container display (max-aspect-ratio:3/5){#cutVideo{object-fit:cover}#cutBackdrop{display:none}}
-#cutSkip,#cutSound{position:absolute;z-index:2;border:1px solid #ffe29a66;border-radius:22px;background:#0a0f14a6;color:#fff0bd;font:600 13px/1 system-ui,sans-serif;padding:10px 16px;letter-spacing:.2px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 3px #000a;opacity:0}
-#cutscene.on #cutSkip,#cutscene.on #cutSound{animation:cutBtnIn .6s ease-out 1s forwards}
-#cutSkip{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
-#cutSound{display:none;bottom:max(22px,env(safe-area-inset-bottom));left:50%;translate:-50% 0}
-#cutscene.on #cutSound{animation-delay:.3s}
-#cutscene.needsSound #cutSound{display:block}
-#cutSkip:focus-visible,#cutSound:focus-visible{outline:3px solid #ffd052}
-@keyframes cutBtnIn{to{opacity:.92}}
-@media(prefers-reduced-motion:reduce){#cutscene,#cutscene.on,#cutscene.leaving{transition:none}#cutscene.on #cutSkip,#cutscene.on #cutSound{animation:none;opacity:.92}}
+.mapHead .reliqMark::before{content:none}
+.mapHead{background:#f3edda;border:1px solid #cab986}
+.mapHead::after{background:linear-gradient(90deg,#f7f2df 35%,#f7f2dfe0 56%,transparent 94%)}
+.mapHead #logo{color:#194f45;text-shadow:none;letter-spacing:.035em}
+html[data-layout=portrait] footer{padding:4px 5px 6px}
+html[data-layout=portrait] .deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+html[data-layout=portrait] .deck .card{display:flex;flex-direction:column;justify-content:center;gap:1px;height:47px;min-width:0;padding:2px}
+html[data-layout=portrait] .deck .card canvas,html[data-layout=portrait] .deck .card label{display:none}
+html[data-layout=portrait] .deck .card em{font-size:clamp(10px,3cqw,14px)}
+html[data-layout=portrait] .deck .card .price{font-size:10px;margin:0}
+.rankReward{position:absolute;pointer-events:none;z-index:4;bottom:110%;left:50%;width:max-content;max-width:125px;padding:5px 8px;border:1px solid #ffdc82;border-radius:12px;background:#24594a;color:#fff4c8;font: bold 12px Georgia,serif;animation:rankRise 2.2s ease-out both}
+@keyframes rankRise{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}15%,80%{opacity:1;transform:translate(-50%,-3px)}100%{opacity:0;transform:translate(-50%,-12px)}}
+@media(prefers-reduced-motion:reduce){.rankReward{animation:none;transform:translateX(-50%)}}
+.surahRecap{margin-top:12px;border-top:1px solid #c7ba95;padding-top:8px}
+.surahRecap h3{margin:3px 0}.surahRecap small{display:block}
+.surahRecap ol{position:relative;max-height:min(28vh,220px);overflow:auto;overscroll-behavior:contain;margin:8px 0 0;padding:0;text-align:left}
+.surahRecap li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 8px;border-bottom:1px solid #ddd4b2;font-size:12px}
+.surahRecap li span{font:22px/1.75 Naskh,serif;text-align:right}.surahRecap li.sounding{background:#e0ecd2}
+#nextStage{background:#235a48;color:#fff5d4}
+.verseWords{min-width:0;max-height:min(22vh,140px);overflow:auto}
+.verseWords #arab{display:block;text-align:right;max-height:none;overflow:visible}
+#translation{display:block;text-align:left;color:#38554c;font:13px/1.35 system-ui,sans-serif}
+#aboutSurah{display:block;background:#edf1dc;color:#285343;border:1px solid #bac7a4;border-radius:6px;font-size:11px;padding:3px 7px}
+.surahRecap li{flex-wrap:wrap}.surahRecap li p{width:100%;margin:0;font:14px/1.45 system-ui,sans-serif}
+.orbitControl{position:absolute;bottom:4px;right:5px;display:flex;align-items:center;gap:5px;padding:2px 5px;border:1px solid #c9ab60;background:#fff7dfed;border-radius:12px;color:#215843;font:bold 11px system-ui}
+.orbitControl input{width:clamp(72px,10vw,140px);height:28px;accent-color:#317a69;touch-action:none}.orbitControl button{border:0;background:transparent;color:inherit;font-size:18px;min-width:30px;min-height:30px}.orbitControl output{display:inline-block;min-width:3ch}
+.orbitControl{max-width:calc(100% - 12px);flex-wrap:wrap;justify-content:flex-end}.orbitControl #pov{font:bold 12px system-ui;color:#195747}.orbitControl button:disabled{opacity:.4}
+#map[data-camera=free]{touch-action:none;cursor:grab}#map[data-camera=free]:active{cursor:grabbing}.orbitControl button[aria-pressed=true]{color:#fff;background:#286751;border-radius:8px}.orbitControl [hidden]{display:none}
+#title{isolation:isolate;background:#245247;--px:0px;--py:0px}
+.panorama{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 20% 40%,#fff0c6,transparent 45%),linear-gradient(#79abb1,#ecd8b2 56%,#79928a)}
+.panorama i{position:absolute;inset:-4%;background-repeat:repeat-x;transition:transform .4s ease-out}
+.panorama .bukit,.panorama .jauh,.panorama .dekat{background-size:auto 78%;background-position:center bottom}
+.panorama .bukit{background-image:url(assets/panorama/bukit.svg);transform:translate(calc(var(--px)*.2),calc(var(--py)*.2))}
+.panorama .jauh{background-image:url(assets/panorama/kota-jauh.svg);background-position:38% 72%;transform:translate(calc(var(--px)*.55),calc(var(--py)*.55))}
+.panorama .dekat{background-image:url(assets/panorama/kota-dekat.svg);transform:translate(var(--px),var(--py))}
+.panorama .awan{background:radial-gradient(ellipse 13% 3% at 18% 19%,#fffae9bb 25%,transparent 80%),radial-gradient(ellipse 9% 4% at 23% 18%,#fff8e9bb 20%,transparent 83%),radial-gradient(ellipse 18% 3% at 78% 27%,#fff8e0cc,transparent 82%);animation:langit 21s ease-in-out infinite alternate}
+.panorama .kabut{background:linear-gradient(transparent 52%,#fff5d945 65%,transparent 77%);animation:langit 16s ease-in-out infinite alternate-reverse}
+.panorama .kisi{background:url(assets/panorama/bintang.svg) repeat center top/72px 72px;opacity:.19;mask-image:linear-gradient(#000,transparent 52%,#0009)}
+@keyframes langit{to{transform:translate(3%,-1.5%)}}
+#title .menuFrame{background:#164b41ed;box-shadow:0 12px 40px #25413755}
+#title .mapHead{display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,42px);padding:5px 50px;background:#f8f2db url(assets/panorama/bintang.svg) repeat center/64px}
+#title .mapHead::after{background:linear-gradient(90deg,#f6efd5a8,#fff9e9ed 40%,#f4ebcfb8)}
+#title #mapArt{display:none}
+#title .reliqMark{width:clamp(165px,22cqw,260px);margin:0;padding:0;max-width:51%}
+#title .mapHead #logo{max-width:48%;padding:0;font-size:clamp(18px,3.1cqw,38px);line-height:1.05}
+@container display (orientation:portrait){#title .mapHead{padding:14px 6px 7px;gap:7px}#title .reliqMark{width:54%;max-width:54%}#title .mapHead #logo{font-size:clamp(17px,5cqw,27px)}}
+@container display (orientation:landscape) and (max-height:500px){#title .mapHead{padding-block:1px}#title .reliqMark{width:150px}}
+@media(prefers-reduced-motion:reduce){.panorama i{animation:none!important;transition:none}}
+#splashWordmark{font:bold clamp(28px,7vw,68px) Georgia,serif;color:#255842;text-align:center}#splashLogo[hidden],#splashWordmark[hidden]{display:none}
